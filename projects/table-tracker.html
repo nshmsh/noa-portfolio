@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table Tracker | Noa Shimshi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head><body>
+<header class="nav"><div class="navrow">
+  <div class="brand">Noa Shimshi</div>
+  <nav class="navlinks"><a href="../index.html#about">about</a><a href="../index.html#work">projects</a><a href="mailto:nos71@pitt.edu">contact</a></nav>
+</div><hr></header>
+<div class="col">
+  <a class="back" href="../index.html#work">&#8592; All projects</a>
+  <h1 class="p-title">Table Tracker</h1>
+  <p class="p-tagline">A smart table tracking system that uses sensors to detect table availability and share real-time status updates.</p>
+  <p class="p-meta">Spring 2025<br>Final Project for ENGR0717: Foundations of Engineering Design</p>
+  <hr class="head-rule">
+  <div class="video-wrap" style="margin-top:48px"><iframe src="https://www.youtube.com/embed/iChx_eS_E7E" title="Table Tracker" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <div class="section">
+    <h2>Introduction to the Problem</h2>
+    <p>During my first semester at Pitt, I repeatedly found myself arriving at Hillman Library during a busy study period, backpack full and mind ready to work, only to waste precious time wandering from floor to floor searching for an available table.</p>
+    <p>Our research revealed that students were actually avoiding the library altogether during peak times, fearing they wouldn't find anywhere to sit. As one student put it, "I don't want to work that hard to find a spot." Another complained, "I hate wandering around," while others reported settling for uncomfortable seating options when their preferred spots were taken.</p>
+    <figure><img src="../images/table-tracker/hillman-library.jpg" alt="Hillman Library on a Sunday afternoon"><figcaption>Hillman Library on a Sunday afternoon.</figcaption></figure>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>The Idea</h2>
+    <p>What if students could know which tables were available before even entering the library? This question sparked the development of Table Trackers, an autonomous system that monitors table occupancy in real-time and makes this information accessible to students via an intuitive web interface.</p>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>Testing and Prototyping</h2>
+    <p>Our development process focused on creating an effective and reliable detection system:</p>
+    <ul>
+      <li><b>Sensor Evaluation:</b> We tested multiple technologies (LiDAR, mmWave, load cells, infrared) before selecting mmWave sensors for their superior compatibility with our ESP32 microcontroller.</li>
+      <li><b>Rotating Prototype:</b> We created a mechanical system using foam core, a RedBot wheel, and a stepper motor that rotates the sensor 360 degrees to monitor the entire table area with a single sensor.</li>
+      <li><b>Software Development:</b> We programmed the ESP32 to process proximity measurements from the mmWave sensor and update our website in real-time, displaying a simple color-coded status indicator.</li>
+      <li><b>Refinement:</b> We designed and 3D-printed a professional enclosure with ball bearings for smooth rotation, creating a more durable and aesthetically pleasing final product.</li>
+    </ul>
+    <div class="grid2">
+      <figure><img src="../images/table-tracker/lidar-sensor.jpg" alt="LiDAR sensor testing"><figcaption>LiDAR sensor testing.</figcaption></figure>
+      <figure><img src="../images/table-tracker/mmwave-sensor.jpg" alt="mmWave sensor testing"><figcaption>mmWave sensor testing.</figcaption></figure>
+    </div>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>Our First Prototype</h2>
+    <div class="gallery">
+      <figure><img src="../images/table-tracker/prototype-1.jpg" alt=""><figcaption></figcaption></figure>
+      <figure><img src="../images/table-tracker/prototype-2.jpg" alt=""><figcaption></figcaption></figure>
+      <figure><img src="../images/table-tracker/prototype-3.jpg" alt=""><figcaption></figcaption></figure>
+    </div>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>Challenges</h2>
+    <p>We overcame several challenges during development:</p>
+    <ul>
+      <li><b>360 Degree Coverage:</b> We solved the challenge of monitoring an entire table by implementing a rotating sensor mechanism rather than using multiple fixed sensors.</li>
+      <li><b>Device Linking:</b> Connecting the sensor, microcontroller, and website required careful programming to ensure reliable real-time updates.</li>
+      <li><b>Mechanical Design:</b> We transitioned from a basic prototype to a custom 3D-printed enclosure that I designed. The print accommodated ball bearings to improve durability and appearance.</li>
+    </ul>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>The Final Product</h2>
+    <p>The Table Tracker operates through a straightforward process:</p>
+    <ul class="disc">
+      <li>A mmWave sensor rotates to scan the table area</li>
+      <li>When objects are detected within 50 centimeters, the system registers occupancy</li>
+      <li>The ESP32 transmits this data to our website</li>
+      <li>The website displays table status using intuitive color-coding (green for available, red for occupied)</li>
+    </ul>
+    <p>This solution provides Pitt students with the real-time information they need to make informed decisions about when and where to study, eliminating unnecessary wandering and frustration.</p>
+    <figure><img src="../images/table-tracker/final-product.jpg" alt="Our final prototype"><figcaption>Our final prototype.</figcaption></figure>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>Presentation</h2>
+    <p>My group and I presented our final design at the Swanson School of Engineering Design Expo, and it was such a cool experience. It gave me a real glimpse into what the next few years as an engineering student might look like. It was also really inspiring to see the projects my peers have been working on; there was so much creativity and hard work all around!</p>
+    <figure><img src="../images/table-tracker/presentation-poster.jpg" alt="Our final presentation"><figcaption>Our final presentation.</figcaption></figure>
+    <figure><img src="../images/table-tracker/team-photo.jpg" alt="Made in collaboration with Matthew Bean, Desi Nix-Kable, and Tyler Mariathasan"><figcaption>Made in collaboration with Matthew Bean, Desi Nix-Kable, and Tyler Mariathasan.</figcaption></figure>
+  </div>
+  <hr class="sec-rule">
+  <div class="skills">
+    <div><h3>Skills</h3><ul><li>Sensor Evaluation</li><li>Embedded Programming</li><li>Mechanical Design</li><li>3D Modeling</li><li>Web Development</li><li>Prototyping</li></ul></div>
+    <div><h3>Tools</h3><ul><li>ESP32</li><li>mmWave Sensor</li><li>Stepper Motor</li><li>3D Printer</li><li>Foam Core</li></ul></div>
+  </div>
+</div>
+<footer class="p-foot">
+  <p class="q">"If you will it, it is no dream"</p>
+  <p class="a">Theodore Herzl</p>
+</footer>
+</body></html>

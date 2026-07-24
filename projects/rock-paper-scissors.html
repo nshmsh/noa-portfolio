@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 Rock, Paper, Scissors | Noa Shimshi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head><body>
+<header class="nav"><div class="navrow">
+  <div class="brand">Noa Shimshi</div>
+  <nav class="navlinks"><a href="../index.html#about">about</a><a href="../index.html#work">projects</a><a href="mailto:nos71@pitt.edu">contact</a></nav>
+</div><hr></header>
+<div class="col">
+  <a class="back" href="../index.html#work">&#8592; All projects</a>
+  <h1 class="p-title">ESP32 Rock, Paper, Scissors</h1>
+  <p class="p-tagline">Interactive Hardware Game with ESP32 &amp; OLED Display</p>
+  <p class="p-meta">Independent project</p>
+  <hr class="head-rule">
+  <div class="video-wrap" style="margin-top:48px"><iframe src="https://www.youtube.com/embed/wasL9_Qt_Is" title="ESP32 Rock, Paper, Scissors" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <div class="section">
+    <h2>Project Overview</h2>
+    <p>This is an ESP32-based Rock-Paper-Scissors game that showcases my programming, hardware, and PCB design skills. I chose to take this on independently because I wanted to grow my knowledge and build something that combined technical depth with creativity. While I'd worked with the ESP32 before, using it in a game context was new territory and made the project feel fresh and genuinely fun to build!</p>
+    <p>The system integrates an OLED display, physical buttons, and LEDs to turn simple game logic into a complete interactive experience. It gave me room to explore concepts I was curious about, and it was rewarding to create a polished project from start to finish.</p>
+    <figure><img src="../images/rps/main.jpg" alt="Final Rock, Paper, Scissors PCB"><figcaption>Final Rock, Paper, Scissors PCB.</figcaption></figure>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>How It Works</h2>
+    <p>The game runs as a finite state machine in the ESP32's main loop. Each state controls the OLED display and active inputs, moving through welcome, rules, round selection, countdown, gameplay, and results. Button presses drive both setup and play, while LEDs provide immediate feedback for game state and outcomes.</p>
+    <p>The computer's move comes from the ESP32's hardware random number generator. I implemented button debouncing to prevent false triggers and carefully selected GPIO pins to avoid boot and flash mode conflicts. These small details made a real difference in how responsive the game felt.</p>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>The Process</h2>
+    <p>I chose to implement the game logic as a finite state machine because it was something I was familiar with from my ECE0202 class.</p>
+    <p>To start, I mapped out each state and transition before writing any code. This structure kept the implementation organized and made debugging significantly easier. I moved on to programming the ESP32 and OLED screen in C using the Arduino IDE.</p>
+    <p>My first iteration was build on a breadboard, but hit some roadblocks early on. Button debouncing became a real issue. Without it, a single press would register multiple times, causing the state machine to skip states or trigger unintended transitions. I spent time implementing debounce libraries on Arduino until button presses felt clean and state transitions happened exactly when they should.</p>
+    <p>Getting the breadboard version fully functional was very exciting. Watching the game run through welcome screens, countdowns, and gameplay felt rewarding after troubleshooting all those edge cases. But looking at the nest of jumper wires and loose components, I realized it didn't feel finished. The game worked, but it didn't look or feel like a complete system. I knew I could take it further!</p>
+    <p>That's when I decided to design a PCB and fully implement the hardware instead of leaving it on the breadboard. PCB design was completely new territory for me. My brother walked me through layout basics and reviewed my schematics, which made the learning curve manageable. Seeing the game run on a board I'd designed myself made the project feel much more complete.</p>
+    <div class="grid2">
+      <figure><img src="../images/rps/breadboard.jpg" alt="Final breadboard implementation"><figcaption>Final breadboard implementation.</figcaption></figure>
+      <figure><img src="../images/rps/wires.jpg" alt="Mess of wires that inspired the PCB idea"><figcaption>Mess of wires that inspired the PCB idea.</figcaption></figure>
+    </div>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>What I Learned</h2>
+    <p>This project taught me what it means to take something from initial idea all the way through to working hardware. I had to move through each step deliberately: sketching out the logic, prototyping on a breadboard, debugging software and hardware issues, then designing a PCB. A lot of it involved teaching myself how software and hardware interact in ways I hadn't dealt with before.</p>
+    <p>What made it rewarding was seeing concepts from my classes actually come together in a real system. The finite state machine logic, circuit design, and C programming I'd learned separately all had to work in sync. Even though the implementation itself was relatively simple, watching those pieces connect (code controlling hardware, hardware responding to inputs, everything functioning as one complete system) made those abstract class concepts feel concrete and useful.</p>
+    <p>The biggest surprise was how much I enjoyed PCB design. What started as intimidating quickly became one of my favorite parts of the project. Learning to route traces, manage power distribution, and troubleshoot layout issues built my confidence with hardware development in a way.</p>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>Future Updates</h2>
+    <p>If I keep developing this project, I want to focus on accessibility. Right now, the buttons are small and the screen can be hard to read, which limits who can comfortably play the game. I'd love to redesign the system with a larger OLED display and bigger, more tactile buttons that are easier to press and distinguish from one another.</p>
+    <p>I'm also curious about adding an optional audio mode where a speaker reads out instructions and game state. Players could toggle this feature at the start, making the game fully playable without needing to read the screen at all. This would open up the experience to people with visual impairments or anyone who prefers audio feedback.</p>
+    <p>These changes would let me apply concepts I've been learning in my disability studies and UX classes to a real project. Going through multiple design iterations, testing different button layouts, screen sizes, and audio integration, would help me understand what actually makes a game feel accessible versus just technically functional. The goal isn't just to make the game work for more people, but to make it genuinely enjoyable for people with differing abilities.</p>
+    <p>Beyond accessibility, I'd also like to design a custom enclosure and continue refining the PCB layout for better component placement. Experimenting with more complex OLED animations or additional game modes could make the gameplay more engaging. This feels like a solid foundation with a lot of room to grow, stay tuned to see my future adjustments to the game!</p>
+  </div>
+  <hr class="sec-rule">
+  <div class="skills">
+    <div><h3>Skills</h3><ul><li>Firmware</li><li>Finite State Machines</li><li>PCB Design</li><li>Circuit Design</li><li>C Programming</li><li>Debugging</li></ul></div>
+    <div><h3>Tools</h3><ul><li>ESP32</li><li>OLED Display</li><li>LEDs</li><li>Arduino IDE</li><li>KiCad</li></ul></div>
+  </div>
+</div>
+<footer class="p-foot">
+  <p class="q">"If you will it, it is no dream"</p>
+  <p class="a">Theodore Herzl</p>
+</footer>
+</body></html>

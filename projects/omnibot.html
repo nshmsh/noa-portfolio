@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omnibot | Noa Shimshi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head><body>
+<header class="nav"><div class="navrow">
+  <div class="brand">Noa Shimshi</div>
+  <nav class="navlinks"><a href="../index.html#about">about</a><a href="../index.html#work">projects</a><a href="mailto:nos71@pitt.edu">contact</a></nav>
+</div><hr></header>
+<div class="col">
+  <a class="back" href="../index.html#work">&#8592; All projects</a>
+  <h1 class="p-title">Omnibot</h1>
+  <p class="p-tagline">The Omnichair, an omnidirectional wheelchair for improved mobility and reach. It moves in any direction without turning and raises its seat 36 inches, from a floor drawer to an upper cabinet.</p>
+  <p class="p-meta">Human Engineering Research Laboratories<br>VA Pittsburgh Healthcare System &amp; University of Pittsburgh</p>
+  <hr class="head-rule">
+  <div class="hero"><figure style="margin:0"><img src="../images/omnibot/hero.jpg" alt="The Omnichair alpha prototype"><figcaption>The Omnichair alpha prototype.</figcaption></figure></div>
+  <div class="section">
+    <h2>About the Project</h2>
+    <p>Roughly 3.3 million Americans use wheelchairs, with millions more relying on scooters and other mobility aids. A standard wheelchair moves only forward, backward, and turns. Sideways motion isn't possible, and the seat height is fixed. Those limits show up in daily life, like reaching a top shelf or navigating a tight space, and in vocational settings like STEM labs, workstations, wet labs, and offices.</p>
+    <p>The Omnibot (the Omnichair) is a research wheelchair I work on at the Human Engineering Research Laboratories, a joint program of the VA Pittsburgh Healthcare System and the University of Pittsburgh. It removes two of those limits. It moves in any direction without turning, and its seat raises 36 inches, from a floor drawer to an upper cabinet, so a user can approach almost any workstation and reach almost any surface without repositioning the chair.</p>
+    <div class="grid2">
+      <figure><img src="../images/omnibot/seat-high.jpg" alt="Seat raised, reaching an upper cabinet"><figcaption>Seat raised, reaching an upper cabinet.</figcaption></figure>
+      <figure><img src="../images/omnibot/seat-low.jpg" alt="Seat lowered, reaching a floor drawer"><figcaption>Seat lowered, reaching a floor drawer.</figcaption></figure>
+    </div>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>What I Worked On</h2>
+    <p>I'm the student researcher on the software and testing side of the project, working under the lab's principal investigator, and first author on the 2026 research poster. My work focused on four things:</p>
+    <ul>
+      <li><b>Driving control:</b> retuning the open-loop control so the chair drives accurately in every direction.</li>
+      <li><b>Autonomous path testing:</b> validating driving accuracy across three canonical paths: a square, a circle, and a slalom.</li>
+      <li><b>Sensing:</b> adding an IMU to measure the chair's heading and motion while driving.</li>
+      <li><b>Wireless datalogging:</b> adding an ESP32 to stream encoder counts and IMU data off the chair in real time.</li>
+    </ul>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>How It Works</h2>
+    <p>Three motorized wheels sit in a triangle around the base. Rolling them at coordinated speeds lets the chair move in any direction (forward, backward, sideways, or diagonally) and rotate independently, keeping the seat pointed wherever the user chooses. A powered lift raises the seat over a 36-inch range, and a powered footrest adjusts underneath.</p>
+    <p>Two microcontrollers share the work. An Interface board reads the joystick and converts it into three wheel speeds using a kinematic model. A Base board runs the wheels through their motor drivers, handles the brakes and seat elevation, and logs the sensor data. It can also drive preset paths on its own, without the joystick, for testing.</p>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>Mobility Comparison</h2>
+    <p>To show what the added mobility actually buys, we compared everyday reaching and repositioning against a standard power wheelchair. The Omnichair traverses from the refrigerator to the stove with a single lateral movement and no turning, where a standard power wheelchair has to reposition repeatedly to cover the same path.</p>
+    <p class="rowlabel">Omnichair</p>
+    <div class="grid3">
+      <img src="../images/omnibot/omni-1.jpg" alt="Omnichair">
+      <img src="../images/omnibot/omni-2.jpg" alt="Omnichair">
+      <img src="../images/omnibot/omni-3.jpg" alt="Omnichair">
+    </div>
+    <p class="rowcap">Omnichair traversing from refrigerator to stove with one lateral movement.</p>
+    <p class="rowlabel">Standard power wheelchair</p>
+    <div class="grid3">
+      <img src="../images/omnibot/pw-1.jpg" alt="Standard power wheelchair">
+      <img src="../images/omnibot/pw-2.jpg" alt="Standard power wheelchair">
+      <img src="../images/omnibot/pw-3.jpg" alt="Standard power wheelchair">
+    </div>
+    <p class="rowcap">Standard power wheelchair going from refrigerator to stove.</p>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>Testing &amp; Path Accuracy</h2>
+    <p>To measure how precisely the chair follows a commanded path, I drove three preset routes five times each and reconstructed the motion from the onboard sensors. Each path tests a different driving mode: the square tests straight-line accuracy and rotation, the circle tests sustained turning while facing the center, and the slalom tests lateral tracking around three cones. There was no significant path deviation between trials.</p>
+    <figure class="plot-fig"><img src="../images/omnibot/plots.png" alt="Measured paths across five trials against the ideal path"><figcaption>Measured paths across five trials against the ideal path.</figcaption></figure>
+    <div class="stats">
+      <div class="stat"><div class="num">7.0 cm</div><div class="lbl">Square<br>return error</div></div>
+      <div class="stat"><div class="num">2.5 cm</div><div class="lbl">Circle<br>radial error</div></div>
+      <div class="stat"><div class="num">5.2 cm</div><div class="lbl">Slalom<br>cross-track error</div></div>
+    </div>
+    <p class="stat-note">5 trials each. Trial-to-trial spread about 0.5 cm on the square.</p>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>Why the Small Offset</h2>
+    <p>The chair was repeatable but slightly biased in one direction, which pointed to fixed, correctable causes rather than random noise. The main suspects:</p>
+    <ul>
+      <li><b>Battery voltage differences</b> between the three motor controllers, which make the wheels push unequally for the same command.</li>
+      <li><b>Open-loop control:</b> wheels are commanded by power rather than corrected against their measured speed, so small mismatches accumulate over the path.</li>
+      <li><b>Direction- and speed-dependent wheel imbalance,</b> so a single set of fixed corrections can't cover every case.</li>
+      <li><b>Roller slip during sideways motion,</b> where the wheels' passive side rollers grip less than rolling straight forward.</li>
+    </ul>
+  </div>
+  <hr class="sec-rule">
+  <div class="section">
+    <h2>Where It's Going</h2>
+    <p>The next steps come straight from the testing: closed-loop motor control to correct the wheels against their measured speed, a LiDAR sensor for obstacle detection and safety, and driving evaluations with Veteran wheelchair users in real lab settings.</p>
+    <p>For me, it's exactly the kind of engineering I care about: building technology that makes everyday life more independent for the people who use it.</p>
+  </div>
+  <hr class="sec-rule">
+  <div class="skills">
+    <div><h3>Skills</h3><ul><li>Embedded Firmware</li><li>Control Systems</li><li>Robot Kinematics</li><li>Data Logging &amp; Analysis</li><li>Bench Testing</li><li>Research</li></ul></div>
+    <div><h3>Tools</h3><ul><li>Teensy</li><li>RoboClaw Motor Controllers</li><li>ESP32</li><li>IMU</li><li>C / C++ (Arduino)</li><li>MATLAB</li></ul></div>
+  </div>
+  <p class="ack">Developed at the Human Engineering Research Laboratories with Dr. Jorge Candiotti and Dr. Rory Cooper. Supported by the Wheelchair and Rehabilitation Engineering (WaRE) Center grant and a Career Development Award Level 2 (CDA-2).</p>
+</div>
+<footer class="p-foot">
+  <p class="q">"If you will it, it is no dream"</p>
+  <p class="a">Theodore Herzl</p>
+</footer>
+</body></html>
