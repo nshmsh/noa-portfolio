@@ -1,0 +1,13 @@
+{
+  "name": "noa-portfolio",
+  "version": "1.0.0",
+  "description": "Noa Shimshi's portfolio website",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  },
+  "devDependencies": {},
+  "scripts": {},
+  "keywords": [],
+  "author": "Noa Shimshi",
+  "license": "ISC"
+}
